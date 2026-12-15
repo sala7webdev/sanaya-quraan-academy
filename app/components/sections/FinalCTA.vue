@@ -5,7 +5,7 @@ import { PRIMARY_CTA } from '~/data/content'
 <template>
   <section
     id="final-cta"
-    class="relative overflow-hidden bg-green-600 py-20 text-sand-50 lg:py-28">
+    class="sanaya-wave-top overflow-hidden bg-green-600 py-20 text-sand-50 lg:py-28">
     <div
       aria-hidden="true"
       class="sanaya-texture pointer-events-none absolute inset-0 opacity-[0.15]" />
@@ -26,6 +26,7 @@ import { PRIMARY_CTA } from '~/data/content'
     </UiReveal>
 
     <div class="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
+      <Ayah verse="yassarna" tone="dark" class="mb-10" />
       <UiReveal>
         <h2 class="text-3xl font-bold leading-[1.45] sm:text-5xl sm:leading-[1.35]">
           كل رحلة عظيمة تبدأ بخطوة
@@ -33,7 +34,7 @@ import { PRIMARY_CTA } from '~/data/content'
       </UiReveal>
       <UiReveal :delay="100">
         <p class="mx-auto mt-6 max-w-2xl text-base leading-[1.95] text-sand-100/85 sm:text-lg">
-          ابدئي اليوم رحلة طفلك مع القرآن، ودعي سنـايا تساعدك في اختيار البداية المناسبة له.
+          ابدأ اليوم رحلتك مع القرآن، ودع سنـايا تساعدك في اختيار البداية المناسبة.
         </p>
       </UiReveal>
       <UiReveal variant="scale" :delay="200">

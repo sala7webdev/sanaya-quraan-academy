@@ -8,6 +8,7 @@
   /* Typography */
   --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
   --font-arabic: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-quran: 'Amiri Quran', 'Amiri', serif;
 
   /* Ink */
   --color-ink: #16241d;
@@ -87,8 +88,19 @@ body {
 
 /* Subtle Islamic-inspired texture — reads as paper grain, not decoration */
 .sanaya-texture {
-  background-image: radial-gradient(rgba(15, 76, 58, 0.07) 1px, transparent 1px);
-  background-size: 22px 22px;
+  /* eight-point star lattice */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23c8963e' stroke-opacity='.32'%3E%3Cpath d='M22 22h28v28H22z'/%3E%3Cpath d='M36 16.200L55.800 36 36 55.800 16.200 36z'/%3E%3Cpath d='M0 36h16.200M55.800 36H72M36 0v16.200M36 55.800V72'/%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+/* Mihrab arch frame */
+.sanaya-arch {
+  border-radius: 50% 50% 1.75rem 1.75rem / 34% 34% 1.75rem 1.75rem;
+}
+
+.sanaya-ayah {
+  font-family: var(--font-quran);
+  line-height: 2.3;
 }
 
 .sanaya-focus:focus-visible {
@@ -133,9 +145,31 @@ body {
   transform: scale(0.96);
 }
 
+.reveal-zoom {
+  transform: translateY(40px) scale(0.85);
+}
+
+.reveal-flip {
+  transform: perspective(900px) rotateY(-55deg);
+}
+
+.reveal-tilt {
+  transform: translateY(48px) rotate(4deg);
+}
+
+.reveal-blur {
+  transform: translateY(16px);
+  filter: blur(10px);
+  transition:
+    opacity 0.9s var(--ease-reveal),
+    transform 0.9s var(--ease-reveal),
+    filter 0.9s var(--ease-reveal);
+}
+
 .reveal-visible {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 /* Mobile: directional reveals collapse to a simple rise */
@@ -151,6 +185,7 @@ body {
   .reveal {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
     transition-delay: 0ms !important;
   }
@@ -167,4 +202,117 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* ============================================================
+   Card frames
+   ============================================================ */
+
+/* Manuscript frame: a second dashed gold line inside the card */
+.sanaya-frame {
+  position: relative;
+}
+.sanaya-frame::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(200, 150, 62, 0.55);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Gold light travelling around the border */
+@property --sanaya-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.sanaya-glow {
+  border: 3px solid transparent !important;
+  background:
+    linear-gradient(var(--color-green-600), var(--color-green-600)) padding-box,
+    conic-gradient(from var(--sanaya-angle), var(--color-gold-400), var(--color-gold-100), var(--color-gold-400), var(--color-green-600), var(--color-gold-400)) border-box;
+  animation: sanaya-spin-angle 5s linear infinite;
+}
+@keyframes sanaya-spin-angle {
+  to { --sanaya-angle: 360deg; }
+}
+
+/* Cut-corner (octagonal) card with a gold edge */
+.sanaya-octagon {
+  --cut: 2rem;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+}
+
+/* Leaf shape: two round and two sharp corners */
+.sanaya-leaf {
+  border-radius: 3.5rem 0.75rem;
+}
+
+/* ============================================================
+   Ambient and scroll-linked motion
+   ============================================================ */
+
+@keyframes sanaya-float {
+  50% { transform: translateY(-14px); }
+}
+.sanaya-float {
+  animation: sanaya-float 6s ease-in-out infinite;
+}
+
+@keyframes sanaya-turn {
+  to { rotate: 360deg; }
+}
+.sanaya-star {
+  display: inline-block;
+  animation: sanaya-turn 24s linear infinite;
+}
+
+/* Progressive enhancement: skipped by browsers without scroll timelines */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sanaya-drift {
+      animation: sanaya-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes sanaya-drift {
+  from { background-position: 0 0; }
+  to { background-position: 0 216px; }
+}
+
+/* ============================================================
+   Wavy section edges
+   ============================================================ */
+:root {
+  --wave: 2.5rem;
+}
+@media (min-width: 640px) {
+  :root {
+    --wave: 5rem;
+  }
+}
+.sanaya-wave-top,
+.sanaya-wave-bottom {
+  --wave-top: linear-gradient(#000 0 0);
+  --wave-bottom: linear-gradient(#000 0 0);
+  position: relative;
+  z-index: 10;
+  mask-image: var(--wave-top), linear-gradient(#000 0 0), var(--wave-bottom);
+  mask-position: left top, left center, left bottom;
+  mask-size: 100% var(--wave), 100% calc(100% - 2 * var(--wave) + 2px), 100% var(--wave);
+  mask-repeat: no-repeat;
+}
+.sanaya-wave-top {
+  --wave-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath d='M0 26C70 -14 165 54 240 12V40H0Z'/%3E%3C/svg%3E");
+  margin-top: calc(-1 * var(--wave));
+}
+.sanaya-wave-bottom {
+  --wave-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V14C170 -14 75 54 0 28Z'/%3E%3C/svg%3E");
+}
+/* The section after a wavy bottom slides under it to fill the gaps */
+.sanaya-under {
+  margin-top: calc(-1 * var(--wave));
+  border-top-width: var(--wave) !important;
+  border-top-color: transparent !important;
 }

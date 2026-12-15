@@ -13,7 +13,7 @@ const props = defineProps({
     type: String,
     default: 'fade-up',
     validator: (value) =>
-      ['fade-up', 'fade-down', 'fade-left', 'fade-right', 'fade', 'scale'].includes(value)
+      ['fade-up', 'fade-down', 'fade-left', 'fade-right', 'fade', 'scale', 'zoom', 'flip', 'tilt', 'blur'].includes(value)
   },
   delay: {
     type: Number,

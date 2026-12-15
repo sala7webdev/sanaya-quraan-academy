@@ -19,9 +19,7 @@ const year = new Date().getFullYear()
         <UiReveal>
           <div>
             <div class="flex items-center gap-3">
-              <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-green-600 text-lg font-bold text-sand-50">
-                س
-              </span>
+              <img src="/images/emblem.png" alt="" class="h-11 w-11 object-contain" />
               <span class="flex flex-col leading-none">
                 <span class="text-lg font-bold text-green-700">سنـايا أكاديمي</span>
                 <span class="mt-1 text-[10px] font-medium tracking-[0.18em] text-ink-muted">
@@ -30,13 +28,13 @@ const year = new Date().getFullYear()
               </span>
             </div>
             <p class="mt-5 max-w-sm text-[0.95rem] leading-[1.95] text-ink-soft">
-              أكاديمية قرآن أونلاين للأطفال، تركّز على الحفظ المتقن بأسلوب يناسب كل مرحلة عمرية،
-              على يد معلمين مؤهلين.
+              أكاديمية قرآن أونلاين لكل الأعمار، تركّز على الحفظ المتقن بأسلوب يناسب كل مرحلة عمرية،
+              على يد معلمين ومعلمات بإجازات متعددة.
             </p>
             <ul class="mt-6 flex gap-2">
               <li v-for="social in socials" :key="social.label">
                 <a
-                  href="#hero"
+                  href="/#hero"
                   :aria-label="`${social.label} — الرابط قريبًا`"
                   class="sanaya-focus flex h-10 w-10 items-center justify-center rounded-full border border-sage-200 bg-sand-50 text-green-600 transition-colors duration-150 ease-calm hover:bg-sage-100">
                   <Icon :name="social.icon" class="h-4 w-4" aria-hidden="true" />
@@ -52,7 +50,7 @@ const year = new Date().getFullYear()
             <ul class="mt-5 space-y-3">
               <li v-for="link in footerLinks" :key="link.label">
                 <a
-                  :href="link.href"
+                  :href="`/${link.href}`"
                   class="sanaya-focus text-[0.95rem] text-ink-soft transition-colors duration-150 ease-calm hover:text-green-700">
                   {{ link.label }}
                 </a>
@@ -79,11 +77,9 @@ const year = new Date().getFullYear()
         </UiReveal>
       </div>
 
-      <UiReveal :delay="200">
-        <p class="mt-12 border-t border-sand-200 pt-6 text-center text-xs text-ink-muted">
-          © {{ year }} سنـايا أكاديمي — جميع الحقوق محفوظة.
-        </p>
-      </UiReveal>
+      <p class="mt-12 border-t border-sand-200 pt-6 text-center text-xs text-ink-muted">
+        © {{ year }} سنـايا أكاديمي — جميع الحقوق محفوظة.
+      </p>
     </div>
   </footer>
 </template>

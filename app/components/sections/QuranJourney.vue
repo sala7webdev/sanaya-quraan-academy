@@ -1,7 +1,7 @@
 <script setup>
 import { journeyStages } from '~/data/content'
 
-const PATH = 'M 20 150 C 180 40, 300 240, 460 130 S 760 30, 960 160 S 1140 230, 1180 120'
+const PATH = 'M 0 24 Q 100 4 200 24 T 400 24 T 600 24 T 800 24 T 1000 24 T 1200 24'
 
 const pathTarget = ref(null)
 const { isVisible: pathVisible, activate: revealPath } = useScrollReveal(pathTarget, {
@@ -14,7 +14,7 @@ onMounted(() => revealPath())
 <template>
   <section
     id="journey"
-    class="relative overflow-hidden bg-green-700 py-20 text-sand-50 lg:py-28">
+    class="sanaya-wave-top sanaya-wave-bottom overflow-hidden bg-green-700 py-20 text-sand-50 lg:py-28">
     <div
       aria-hidden="true"
       class="sanaya-texture pointer-events-none absolute inset-0 opacity-[0.18]" />
@@ -27,7 +27,7 @@ onMounted(() => revealPath())
         <span class="text-sm font-medium text-gold-200">الرحلة</span>
       </UiReveal>
       <UiReveal :delay="80" class="max-w-2xl text-right">
-        <h2 class="mt-3 text-3xl font-bold sm:text-4xl">رحلة طفلك مع القرآن</h2>
+        <h2 class="mt-3 text-3xl font-bold sm:text-4xl">رحلتك مع القرآن</h2>
       </UiReveal>
       <UiReveal :delay="160" class="max-w-2xl text-right">
         <p class="mt-4 text-lg leading-[1.9] text-sand-100/85">
@@ -39,10 +39,11 @@ onMounted(() => revealPath())
       <UiReveal variant="fade" :delay="200" class="mt-16 hidden lg:block">
         <div ref="pathTarget" class="relative">
           <svg
-            viewBox="0 0 1200 280"
-            class="h-[280px] w-full"
+            viewBox="0 0 1200 48"
+            preserveAspectRatio="none"
+            class="absolute inset-x-0 top-0 h-12 w-full"
             role="img"
-            aria-label="مسار منحني يمثل مراحل رحلة الطفل الست">
+            aria-label="مسار منحني يمثل مراحل الرحلة الست">
             <path
               :d="PATH"
               class="journey-path"
@@ -54,14 +55,14 @@ onMounted(() => revealPath())
               stroke-linecap="round" />
           </svg>
 
-          <ol class="absolute inset-0 grid grid-cols-6" dir="rtl">
+          <ol class="relative grid grid-cols-6" dir="rtl">
             <li
               v-for="(stage, i) in journeyStages"
               :key="stage.num"
-              class="flex flex-col items-center px-2"
-              :class="i % 2 === 0 ? 'justify-start pt-1' : 'justify-end pb-1'">
+              class="flex flex-col items-center px-2">
               <UiReveal
-                :delay="160 + i * 60"
+                variant="zoom"
+                :delay="200 + i * 160"
                 class="flex flex-col items-center text-center">
                 <span class="flex h-12 w-12 items-center justify-center rounded-full border border-gold-300/50 bg-green-600 text-sm font-semibold text-gold-200">
                   {{ stage.num }}

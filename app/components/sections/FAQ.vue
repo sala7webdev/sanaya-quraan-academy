@@ -17,7 +17,7 @@ function toggle(index) {
         </UiReveal>
         <UiReveal :delay="80">
           <p class="mt-4 text-base leading-[1.95] text-ink-soft">
-            وإن لم تجدي سؤالك هنا، يمكنك سؤالنا مباشرة عبر واتساب.
+            وإن لم تجد سؤالك هنا، يمكنك سؤالنا مباشرة عبر واتساب.
           </p>
         </UiReveal>
       </div>
@@ -46,6 +46,7 @@ function toggle(index) {
             <!-- Height animation via grid-template-rows: 0fr ↔ 1fr -->
             <div
               :id="`faq-panel-${i}`"
+              :inert="openIndex !== i"
               class="grid transition-[grid-template-rows,opacity] duration-200 ease-calm"
               :class="openIndex === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'">
               <div class="overflow-hidden">

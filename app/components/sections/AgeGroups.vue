@@ -24,25 +24,26 @@ const looks = [
   <section class="bg-sand-50 py-20 lg:py-28">
     <div class="mx-auto max-w-7xl px-5 sm:px-8">
       <UiReveal class="max-w-2xl text-right">
-        <h2 class="text-3xl font-bold text-green-700 sm:text-4xl">كل عمر له طريقته</h2>
+        <h2 class="text-3xl font-bold text-green-700 sm:text-4xl">لكل عمر طريقته</h2>
       </UiReveal>
       <UiReveal :delay="100" class="max-w-2xl text-right">
         <p class="mt-4 text-lg leading-[1.9] text-ink-soft">
-          لأن الطفل في الرابعة لا يتعلم بالطريقة نفسها التي يتعلم بها الطفل في الثانية عشرة.
+          من الرابعة وحتى الكِبَر، لا يوجد عمر متأخر على القرآن.
         </p>
       </UiReveal>
 
-      <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <UiReveal
           v-for="(group, i) in ageGroups"
           :key="group.range"
-          :delay="i * 80">
+          variant="blur"
+          :delay="i * 120">
           <article
-            class="flex h-full flex-col rounded-organic border p-7 shadow-soft transition-[transform,box-shadow] duration-200 ease-calm hover:-translate-y-1 hover:shadow-lifted sm:p-8"
-            :class="looks[i].wrap">
+            class="flex h-full flex-col rounded-[1.25rem] border border-t-[6px] !border-t-gold-300 p-7 shadow-soft transition-[transform,box-shadow] duration-200 ease-calm hover:-translate-y-1 hover:shadow-lifted sm:p-8"
+            :class="looks[i % 3].wrap">
             <span
               class="inline-flex w-fit rounded-full px-4 py-1.5 text-sm font-semibold"
-              :class="looks[i].chip">
+              :class="looks[i % 3].chip">
               {{ group.range }}
             </span>
             <h3 class="mt-6 text-2xl font-bold text-green-700">{{ group.title }}</h3>
@@ -54,7 +55,7 @@ const looks = [
                 <Icon
                   name="lucide:check"
                   class="mt-1 h-4 w-4 shrink-0"
-                  :class="looks[i].tick"
+                  :class="looks[i % 3].tick"
                   aria-hidden="true" />
                 <span>{{ item }}</span>
               </li>

@@ -1,21 +1,23 @@
 <script setup>
 useSeoMeta({
-  title: 'سنـايا أكاديمي — أكاديمية قرآن أونلاين للأطفال',
+  title: 'سنـايا أكاديمي — أكاديمية قرآن أونلاين لكل الأعمار',
   description:
-    'أكاديمية قرآن أونلاين للأطفال، تركّز على الحفظ المتقن بأسلوب يناسب كل مرحلة عمرية، على يد معلمين مؤهلين.'
+    'أكاديمية قرآن أونلاين لكل الأعمار، تركّز على الحفظ المتقن بأسلوب يناسب كل مرحلة عمرية، على يد معلمين ومعلمات بإجازات متعددة.'
 })
 </script>
 
 <template>
   <Hero />
   <TrustStrip />
+  <AyahBanner verse="yahdi" />
+  <Packages />
+  <TeacherTrust />
   <WhySanaya />
+  <AyahBanner verse="mubarak" />
   <QuranJourney />
   <LearningProcess />
   <AgeGroups />
-  <TeacherTrust />
   <ParentReassurance />
-  <Packages />
   <FAQ />
   <FinalCTA />
 </template>

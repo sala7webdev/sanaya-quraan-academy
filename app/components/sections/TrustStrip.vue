@@ -3,7 +3,7 @@ import { trustStrip } from '~/data/content'
 </script>
 
 <template>
-  <section aria-label="ما تقدمه سنـايا" class="border-y border-sand-200 bg-sand-100">
+  <section aria-label="ما تقدمه سنـايا" class="sanaya-under border-b border-sand-200 bg-sand-100">
     <ul class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-5 py-6 sm:px-8">
       <li
         v-for="(item, i) in trustStrip"
