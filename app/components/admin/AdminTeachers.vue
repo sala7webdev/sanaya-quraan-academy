@@ -20,14 +20,19 @@ const rows = computed(() =>
 )
 
 const form = ref(null) // the teacher being added or edited
+// The public site is this address without "admin.".
+const loginUrl = computed(() => {
+  const url = useRequestURL()
+  return `${url.protocol}//${url.host.replace(/^admin\./, '')}/teacher`
+})
 const error = ref('')
 const busy = ref(false)
 
 function edit(t) {
   error.value = ''
   form.value = t
-    ? { id: t.id, name: t.name, gender: t.gender, phone: t.phone, meetingLink: t.meeting_link, active: t.active }
-    : { id: null, name: '', gender: 'female', phone: '', meetingLink: '', active: true }
+    ? { id: t.id, name: t.name, gender: t.gender, phone: t.phone, meetingLink: t.meeting_link, active: t.active, hasLogin: t.has_login, password: '' }
+    : { id: null, name: '', gender: 'female', phone: '', meetingLink: '', active: true, hasLogin: false, password: '' }
 }
 
 async function save() {
@@ -88,6 +93,11 @@ async function copy(t) {
         </dl>
         <p class="mt-2 text-center text-xs text-stone-400">خلال هذا الشهر</p>
 
+        <p class="mt-3 flex items-center gap-2 text-xs" :class="t.has_login ? 'text-green-600' : 'text-stone-400'">
+          <Icon :name="t.has_login ? 'lucide:key-round' : 'lucide:lock'" class="h-3.5 w-3.5" aria-hidden="true" />
+          {{ t.has_login ? 'يستطيع الدخول' : 'بلا كلمة مرور' }}
+        </p>
+
         <p v-if="!t.meeting_link" class="mt-3 flex items-center gap-2 rounded-xl bg-gold-50 px-3 py-2 text-xs text-gold-500">
           <Icon name="lucide:link" class="h-3.5 w-3.5" aria-hidden="true" /> لم يُضف رابط الحصة
         </p>
@@ -127,6 +137,13 @@ async function copy(t) {
         </label>
         <label class="block">رابط الحصة
           <input v-model="form.meetingLink" type="url" dir="ltr" placeholder="https://zoom.us/…" :class="ui.field" class="mt-2" />
+        </label>
+        <label class="block">{{ form.hasLogin ? 'كلمة مرور جديدة' : 'كلمة مرور الدخول' }}
+          <input v-model="form.password" type="text" autocomplete="off" dir="ltr" minlength="8" maxlength="100" :class="ui.field" class="mt-2" />
+          <span class="mt-2 block text-xs font-normal leading-6 text-stone-500">
+            {{ form.hasLogin ? 'اتركها فارغة للإبقاء على الحالية.' : 'اختيارية. بها يدخل المعلم لإضافة روابط حصصه.' }}
+            يدخل برقم هاتفه من <bdi dir="ltr">{{ loginUrl }}</bdi>
+          </span>
         </label>
         <label class="flex cursor-pointer items-center justify-between rounded-2xl border border-stone-200 p-4">
           نشط ويستقبل حصصًا

@@ -34,6 +34,8 @@ const SCHEMA = [
     meeting_link TEXT NOT NULL DEFAULT '',
     active BOOLEAN NOT NULL DEFAULT true
   )`,
+  // Set by the admin; a teacher without one cannot sign in.
+  `ALTER TABLE teachers ADD COLUMN IF NOT EXISTS password_hash TEXT`,
   // A session is one time slot: group students share its session_id.
   // Weekly repeats share a series_id.
   `ALTER TABLE lessons ADD COLUMN IF NOT EXISTS teacher_id INTEGER REFERENCES teachers(id) ON DELETE SET NULL`,

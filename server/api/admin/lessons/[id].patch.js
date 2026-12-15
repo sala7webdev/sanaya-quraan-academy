@@ -17,7 +17,8 @@ export default defineEventHandler(async (event) => {
     start.getTime() !== new Date(rows[0].starts_at).getTime() || (!cancelled && rows[0].status === 'cancelled')
 
   await query(
-    `UPDATE lessons SET teacher_id = $1, starts_at = $2, duration_minutes = $3, link = $4,
+    `UPDATE lessons SET teacher_id = $1, starts_at = $2, duration_minutes = $3,
+       link = COALESCE(NULLIF($4, ''), (SELECT meeting_link FROM teachers WHERE id = $1), ''),
        status = CASE WHEN $5::boolean THEN 'cancelled' WHEN status = 'cancelled' OR $6::boolean THEN 'scheduled' ELSE status END,
        reminded_day = CASE WHEN $6::boolean THEN false ELSE reminded_day END,
        reminded_hour = CASE WHEN $6::boolean THEN false ELSE reminded_hour END

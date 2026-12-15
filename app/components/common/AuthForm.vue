@@ -89,6 +89,9 @@ const field = 'sanaya-focus mt-1.5 w-full rounded-2xl border border-sage-300 bg-
           {{ isRegister ? 'لديك حساب؟ سجّل الدخول' : 'ليس لديك حساب؟ أنشئ حسابًا' }}
         </NuxtLink>
       </p>
+      <p v-if="!isRegister" class="mt-3 text-center text-sm">
+        <NuxtLink to="/teacher" class="text-ink-muted underline">أنت معلم؟ ادخل من هنا</NuxtLink>
+      </p>
     </div>
   </section>
 </template>

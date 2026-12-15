@@ -55,6 +55,11 @@ const year = new Date().getFullYear()
                   {{ link.label }}
                 </a>
               </li>
+              <li>
+                <NuxtLink to="/teacher" class="sanaya-focus text-[0.95rem] text-ink-soft transition-colors duration-150 ease-calm hover:text-green-700">
+                  دخول المعلمين
+                </NuxtLink>
+              </li>
             </ul>
           </nav>
         </UiReveal>

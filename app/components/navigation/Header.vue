@@ -3,10 +3,12 @@ import { navLinks } from '~/data/content'
 
 const { isPast: scrolled } = useScrollPast(24)
 const open = ref(false)
-const { loggedIn } = useUserSession()
+const { loggedIn, session } = useUserSession()
 const route = useRoute()
 const account = computed(() =>
-  loggedIn.value ? { to: '/account', label: 'حسابي' } : { to: '/login', label: 'دخول' }
+  session.value?.teacher
+    ? { to: '/teacher', label: 'حصصي' }
+    : loggedIn.value ? { to: '/account', label: 'حسابي' } : { to: '/login', label: 'دخول' }
 )
 
 function closeMobileNav() {

@@ -4,7 +4,11 @@ export default defineEventHandler(async (event) => {
   const start = parseDate(from).toISOString()
   const end = parseDate(to).toISOString()
   const [teachers, students, lessons] = await Promise.all([
-    query('SELECT * FROM teachers ORDER BY active DESC, name'),
+    // Never send password hashes to the browser.
+    query(
+      `SELECT id, name, gender, phone, meeting_link, active, password_hash IS NOT NULL AS has_login
+       FROM teachers ORDER BY active DESC, name`
+    ),
     query(
       `SELECT u.id, u.name, u.age, u.phone, u.city, u.created_at,
          count(l.id) FILTER (WHERE l.status = 'scheduled' AND l.starts_at > now())::int AS upcoming,
